@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StyleBoy: Ropa urbana para hombre. Moda masculina cómoda y estilo casual elegante.">
+    <title>StyleBoy | Ropa Urbana y Estilo Masculino</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE MARCA --- */
+        :root {
+            --primary: #001529;   /* Azul Profundo */
+            --dark-bg: #0b0f19;   /* Fondo casi negro */
+            --accent: #E85D04;    /* Naranja StyleBoy */
+            --text-main: #f4f4f4; /* Blanco hueso */
+            --text-sec: #a0a0a0;  /* Gris suave */
+            --card-bg: #16243d;   /* Fondo tarjetas */
+        }
+
+        /* --- RESET --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; object-fit: cover; }
+
+        /* --- ESTILOS PARA EL LOGO (AJUSTADO) --- */
+        .logo-container {
+            display: block;
+            width: 120px; /* Tamaño ideal */
+        }
+        .logo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Filtro opcional: si tu logo es negro, esto lo vuelve blanco para que se vea en fondo oscuro */
+            /* filter: brightness(0) invert(1); */ 
+        }
+
+        /* --- BOTONES --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            font-weight: 700;
+            border-radius: 5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(232, 93, 4, 0.4);
+            cursor: pointer;
+        }
+        .btn:hover { background-color: #ff7b29; transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid white; margin-left: 10px; }
+        .btn-outline:hover { background: white; color: var(--primary); }
+
+        /* --- HEADER --- */
+        header {
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+        }
+
+        nav ul { display: flex; gap: 30px; align-items: center; }
+        nav a { font-weight: 600; font-size: 0.9rem; color: white; }
+        nav a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Foto de fondo masculina y urbana */
+            background: linear-gradient(rgba(0, 21, 41, 0.7), rgba(0, 21, 41, 0.7)), 
+                        url('https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content { max-width: 800px; padding: 20px; margin-top: 60px; }
+        .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; color: #ddd; }
+
+        /* --- MANIFIESTO --- */
+        .manifesto {
+            text-align: center;
+            padding: 80px 10%;
+            background-color: var(--primary);
+            border-bottom: 1px solid #333;
+        }
+        .manifesto p { font-size: 1.4rem; font-weight: 300; line-height: 1.8; max-width: 900px; margin: 0 auto; }
+        .highlight { color: var(--accent); font-weight: 700; }
+
+        /* --- QUICK WINS --- */
+        .quick-wins { padding: 80px 5%; background-color: var(--dark-bg); text-align: center; }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; display: inline-block; border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+
+        .wins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .win-card {
+            background: rgba(255,255,255,0.05); padding: 30px;
+            border-radius: 10px; transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .win-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+        .win-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; }
+
+        /* --- COLECCIONES --- */
+        .collections { padding: 60px 5%; }
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 15px;
+        }
+
+        .col-item { position: relative; overflow: hidden; border-radius: 5px; cursor: pointer; }
+        .col-item img { height: 100%; width: 100%; transition: 0.5s; }
+        .col-item:hover img { transform: scale(1.1); filter: brightness(0.6); }
+        
+        .col-overlay {
+            position: absolute; bottom: 20px; left: 20px;
+            z-index: 2; text-shadow: 2px 2px 4px black;
+        }
+
+        /* Grid Layout */
+        .c1 { grid-column: 1 / 3; grid-row: 1 / 3; } 
+        .c2 { grid-column: 3 / 5; grid-row: 1 / 2; } 
+        .c3 { grid-column: 3 / 4; grid-row: 2 / 3; } 
+        .c4 { grid-column: 4 / 5; grid-row: 2 / 3; } 
+
+        /* --- BLOG --- */
+        .blog { padding: 60px 5%; text-align: center; background-color: #080c14; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .blog-card { text-align: left; background: #0e1621; border-radius: 8px; overflow: hidden; }
+        .blog-img { height: 200px; width: 100%; }
+        .blog-content { padding: 20px; }
+        .blog-tag { font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+        .blog-title { margin: 10px 0; font-size: 1.1rem; color: white; }
+
+        /* --- FOOTER --- */
+        footer { background: black; padding: 50px 5%; color: #888; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; font-size: 0.9rem; }
+        
+        .socials { display: flex; gap: 20px; }
+        
+        /* Enlaces Sociales */
+        .socials a {
+            color: white;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+        .socials a:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .logo-container { width: 100px; }
+            .collection-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .c1, .c2, .c3, .c4 { grid-column: auto; grid-row: auto; height: 300px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-container">
+            <img src="logo.png" alt="StyleBoy Logo" class="logo-img">
+        </a>
+        
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#coleccion">Colección</a></li>
+                <li><a href="#blog">Consejos</a></li>
+            </ul>
+        </nav>
+        <div style="color:white; font-size: 1.2rem;">
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>LA ROPA NO SOLO VISTE,<br> COMUNICA QUIÉN ERES</h1>
+            <p>Ropa urbana para el hombre que busca proyectar su mejor versión.</p>
+            <br>
+            <a href="#coleccion" class="btn">Explorar Colección</a>
+            <a href="#manifiesto" class="btn btn-outline">Nuestra Visión</a>
+        </div>
+    </section>
+
+    <section class="manifesto" id="manifiesto">
+        <p>En <span class="highlight">StyleBoy</span> creemos que un buen look transforma tu actitud. No vendemos solo moda, vendemos la herramienta para que te sientas <span class="highlight">seguro, auténtico y cómodo</span> en cualquier desafío urbano.</p>
+    </section>
+
+    <section class="quick-wins">
+        <h2 class="section-title">¿POR QUÉ STYLEBOY?</h2>
+        <div class="wins-grid">
+            <div class="win-card">
+                <i class="fas fa-bolt win-icon"></i>
+                <h3>Look Pulido al Instante</h3>
+                <p>Prendas diseñadas con el corte perfecto Slim Fit para que te veas arreglado sin esfuerzo apenas te las pongas.</p>
+            </div>
+            <div class="win-card">
+                <i class="fas fa-user-shield win-icon"></i>
+                <h3>Confianza y Actitud</h3>
+                <p>Existimos para inspirar autenticidad. Ropa que te empodera para expresarte con seguridad en cada aspecto de tu vida.</p>
+            </div>
+            <div class="win-card">
+                <i class="fas fa-layer-group win-icon"></i>
+                <h3>Moda sin Complicaciones</h3>
+                <p>Fusionamos tendencias y practicidad. Prendas versátiles que combinan entre sí para que no pierdas tiempo eligiendo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="collections" id="coleccion">
+        <h2 class="section-title">CATEGORÍAS CLAVE</h2>
+        <div class="collection-grid">
+            <div class="col-item c1">
+                <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=1470&auto=format&fit=crop" alt="Camisas Hombre">
+                <div class="col-overlay">
+                    <h3>CAMISAS</h3>
+                    <p>Elegancia Casual</p>
+                </div>
+            </div>
+            <div class="col-item c2">
+                <img src="https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?q=80&w=1374&auto=format&fit=crop" alt="Sudaderas Hombre">
+                <div class="col-overlay">
+                    <h3>SUDADERAS & HOODIES</h3>
+                    <p>Confort Urbano</p>
+                </div>
+            </div>
+            <div class="col-item c3">
+                <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=1287&auto=format&fit=crop" alt="Pantalones Hombre">
+                <div class="col-overlay">
+                    <h3>PANTALONES</h3>
+                    <p>Corte Perfecto</p>
+                </div>
+            </div>
+            <div class="col-item c4">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=1399&auto=format&fit=crop" alt="Relojes Hombre">
+                <div class="col-overlay">
+                    <h3>ACCESORIOS</h3>
+                    <p>Detalles que suman</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog" id="blog">
+        <h2 class="section-title">APRENDE A VESTIR MEJOR</h2>
+        <p style="margin-bottom: 30px; color: #ccc;">No solo te vendemos ropa, te enseñamos a usarla.</p>
+        
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img class="blog-img" src="https://images.unsplash.com/photo-1505022610485-0249ba5b3675?q=80&w=1470&auto=format&fit=crop" alt="Hombre vistiendo bien combinando colores">
+                <div class="blog-content">
+                    <span class="blog-tag">Consejos</span>
+                    <h3 class="blog-title">Cómo combinar colores sin complicarte la vida</h3>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 5px;">Guías simples para crear combinaciones efectivas.</p>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img class="blog-img" src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?q=80&w=1471&auto=format&fit=crop" alt="Hombre estilo urbano">
+                <div class="blog-content">
+                    <span class="blog-tag">Errores</span>
+                    <h3 class="blog-title">5 Errores de estilo que te hacen ver desarreglado</h3>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 5px;">Evita los fallos comunes al vestir y mejora tu imagen.</p>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img class="blog-img" src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=1470&auto=format&fit=crop" alt="Ropa hombre doblada">
+                <div class="blog-content">
+                    <span class="blog-tag">Tendencias</span>
+                    <h3 class="blog-title">Ropa esencial para armar un guardarropa versátil</h3>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 5px;">Construye un estilo sólido con prendas básicas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div style="flex: 2; min-width: 250px;">
+            <a href="#" class="logo-container" style="margin-bottom: 20px;">
+                <img src="logo.png" alt="StyleBoy Logo Footer" class="logo-img">
+            </a>
+            <p>StyleBoy se posiciona como la marca de moda masculina que combina estilo urbano, comodidad y autenticidad.</p>
+            <br>
+            <div class="socials">
+                <a href="https://www.instagram.com/style.boy_66/?igsh=ZmRjZjZyYmFpc3gz#" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+            <h4 style="color:white; margin-bottom:15px;">Tienda</h4>
+            <ul>
+                <li style="margin-bottom:10px;">Camisas</li>
+                <li style="margin-bottom:10px;">Pantalones</li>
+                <li style="margin-bottom:10px;">Accesorios</li>
+            </ul>
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+            <h4 style="color:white; margin-bottom:15px;">Ayuda</h4>
+            <ul>
+                <li style="margin-bottom:10px;">Envíos</li>
+                <li style="margin-bottom:10px;">Guía de Tallas</li>
+                <li style="margin-bottom:10px;">Contacto</li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>
